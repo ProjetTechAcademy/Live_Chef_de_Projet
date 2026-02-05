@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning des Lives Chef(fe) De Projet</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Palette Moderne & Épurée */
+            --color-light-bg: #f8fafc;
+            --color-light-surface: #ffffff;
+            --color-primary: #6366f1; /* Indigo */
+            --color-secondary: #ec4899; /* Pink/Rose */
+            --color-text: #1e293b;
+            --color-muted: #64748b;
+            
+            /* Variables par défaut */
+            --bg-color: var(--color-light-bg);
+            --surface-color: var(--color-light-surface);
+            --text-color: var(--color-text);
+            --primary-color: var(--color-primary);
+            --secondary-color: var(--color-secondary);
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        }
+
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-color: #f1f5f9;
+            --primary-color: #818cf8;
+            --secondary-color: #f472b6;
+            --accent-gradient: linear-gradient(135deg, #818cf8 0%, #f472b6 100%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .glass-container {
+            background-color: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-toggle {
+            background: rgba(125, 125, 125, 0.1);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        .btn-toggle:hover {
+            background: rgba(125, 125, 125, 0.2);
+        }
+
+        .badge-part {
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-link-custom {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .nav-link-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .session-row:hover {
+            background-color: rgba(125, 125, 125, 0.03);
+        }
+
+        footer {
+            border-top: 1px solid rgba(125, 125, 125, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        body.dark-mode ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+    <div class="max-w-6xl mx-auto glass-container rounded-3xl shadow-2xl overflow-hidden">
+        
+        <!-- Header Section -->
+        <header class="p-8 text-center bg-gradient-to-b from-black/5 to-transparent">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight" style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Planning des Lives
+            </h1>
+            <p class="text-lg opacity-70 font-medium italic">
+                Chef(fe) De Projet
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <button id="theme-toggle" class="btn-toggle py-2 px-5 rounded-full flex items-center text-sm font-semibold shadow-sm">
+                    <i class="fas fa-moon mr-2"></i> <span>Mode Sombre</span>
+                </button>
+                <button id="sound-toggle" class="btn-toggle py-2 px-5 rounded-full flex items-center text-sm font-semibold shadow-sm">
+                    <i class="fas fa-volume-up mr-2"></i> <span>Sons Actifs</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="px-8 pb-8">
+            <a href="https://projettechacademy.github.io/PAIA_Digital/" target="_blank" class="nav-link-custom block text-center">
+                🚀 Boîte à Outils Analyse · Idéation · Risques
+            </a>
+        </nav>
+
+        <main class="px-8 pb-12">
+            <!-- Progress Tracker -->
+            <div class="mb-10 p-6 rounded-2xl bg-slate-500/5 border border-slate-500/10">
+                <div class="flex justify-between items-end mb-3">
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-widest opacity-60">Ma Progression</h3>
+                        <p class="text-2xl font-black" style="color: var(--primary-color)" id="progress-text">0%</p>
+                    </div>
+                    <div class="text-right text-xs font-bold opacity-40">
+                        <span id="sessions-count">0/25</span> SESSIONS
+                    </div>
+                </div>
+                <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full transition-all duration-1000 ease-out rounded-full" style="background: var(--accent-gradient); width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-500/10 shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-500/5">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-black uppercase tracking-wider opacity-50">Date</th>
+                            <th class="px-6 py-4 text-xs font-black uppercase tracking-wider opacity-50">N°</th>
+                            <th class="px-6 py-4 text-xs font-black uppercase tracking-wider opacity-50">Sujet du Cours</th>
+                            <th class="px-6 py-4 text-xs font-black uppercase tracking-wider opacity-50">Action</th>
+                            <th class="px-6 py-4 text-center text-xs font-black uppercase tracking-wider opacity-50">Fait</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessions-table" class="divide-y divide-slate-500/10">
+                        <!-- Content injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="p-8 text-center bg-slate-500/5">
+            <p class="text-sm font-bold mb-2">
+                💫 PAÏA – Plateforme d’Actualisation & d’Information (IA) 💔 | 🌴 By Mathilde Martine PAISLEY 🌹
+            </p>
+            <p class="text-xs opacity-60">
+                © 2026 Tous droits réservés | 🌴 Plateforme d’Analyse, d’Information et d’Accompagnement
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const rawData = `Mathilde RUSSO	16/10/2024	Live N°01	LES MODES DE GESTION DE PROJET DITS "CLASSIQUES"	https://app.studi.fr/v3/events/75360/stream?type=0
+Mathilde RUSSO	23/10/2024	Live N°02	LES ACTEURS ET LES RESSOURCES DU PROJET - PARTIE 1	https://app.studi.fr/v3/events/75465/stream?type=0
+Mathilde RUSSO	30/10/2024	Live N°03	LES ACTEURS ET LES RESSOURCES DU PROJET - PARTIE 2	https://app.studi.fr/v3/events/75529/stream?type=0
+Mathilde RUSSO	06/11/2024	Live N°04	LES ACTEURS ET LES RESSOURCES DU PROJET - PARTIE 3	https://app.studi.fr/v3/events/75530/stream?type=0
+Mathilde RUSSO	13/11/2024	Live N°05	LE RÔLE DU CHEF DE PROJET DIGITAL	https://app.studi.fr/v3/events/75531/stream?type=0
+Mathilde RUSSO	20/11/2024	Live N°06	LE CAHIER DES CHARGES : L'EXPRESSION DU BESOIN	https://app.studi.fr/v3/events/75532/stream?type=0
+Mathilde RUSSO	27/11/2024	Live N°07	LA VALIDATION DE LA SOLUTION : Faire une recommandation stratégique	https://app.studi.fr/v3/events/75533/stream?type=0
+Mathilde RUSSO	04/12/2024	Live N°08	LA GESTION DU BUDGET DU PROJET : La création du devis du projet - PARTIE 1	https://app.studi.fr/v3/events/75534/stream?type=0
+Mathilde RUSSO	13/12/2024	Live N°09	LA GESTION DU BUDGET DU PROJET : La création du devis du projet - PARTIE 2	https://app.studi.fr/v3/events/75535/stream?type=0
+Mathilde RUSSO	10/01/2025	Live N°10	LA CONSTRUCTION DU PLANNING	https://app.studi.fr/v3/events/75536/stream?type=0
+Mathilde RUSSO	15/01/2025	Live N°11	LA CONSTRUCTION DU PLANNING - PARTIE 2 : LE PLANNING DE GANTT	https://app.studi.fr/v3/events/75537/stream?type=0
+Mathilde RUSSO	22/01/2025	Live N°12	ZONING, WIREFRAME ET DESIGN SPRINT	https://app.studi.fr/v3/events/75538/stream?type=0
+Mathilde RUSSO	29/01/2025	Live N°13	LE CAHIER DES CHARGES : L'EXPRESSION DU BESOIN	https://app.studi.fr/v3/events/75539/stream?type=0
+Mathilde RUSSO	05/02/2025	Live N°14	LES TESTS ET RECETTES	https://app.studi.fr/v3/events/75540/stream?type=0
+Mathilde RUSSO	13/02/2025	Live N°15	LA COMMUNICATION AUTOUR DU PROJET - PARTIE 1	https://app.studi.fr/v3/events/75541/stream?type=0
+Mathilde RUSSO	17/02/2025	Live N°16	LA COMMUNICATION AUTOUR DU PROJET - PARTIE 2	https://app.studi.fr/v3/events/75542/stream?type=0
+Mathilde RUSSO	26/02/2025	Live N°17	LA COMMUNICATION AUTOUR DU PROJET - PARTIE 3	https://app.studi.fr/v3/events/75543/stream?type=0
+Mathilde RUSSO	05/03/2025	Live N°18	LES MÉTHODOLOGIES AGILES - PARTIE 1	https://app.studi.fr/v3/events/75544/stream?type=0
+Mathilde RUSSO	12/03/2025	Live N°19	LES MÉTHODOLOGIES AGILES - PARTIE 2	https://app.studi.fr/v3/events/75545/stream?type=0
+Mathilde RUSSO	19/03/2025	Live N°20	LES MÉTHODOLOGIES AGILES - PARTIE 3	https://app.studi.fr/v3/events/75546/stream?type=0
+Mathilde RUSSO	26/03/2025	Live N°21	DÉCOUVRIR LA MÉTHODE SCRUM - PARTIE 1	https://app.studi.fr/v3/events/75547/stream?type=0
+Mathilde RUSSO	09/04/2025	Live N°22	DÉCOUVRIR LA MÉTHODE SCRUM - PARTIE 2 : ATELIER DE TRAVAIL : TRELLO	https://app.studi.fr/v3/events/75548/stream?type=0
+Mathilde RUSSO	16/04/2025	Live N°23	Découvrir la méthode SCRUM - Partie 2 /2	https://app.studi.fr/v3/events/75549/stream?type=0
+Mathilde RUSSO	30/04/2025	Live N°24	LE MANAGEMENT EN ÉQUIPE PROJET - PARTIE 1	https://app.studi.fr/v3/events/75551/stream?type=0
+Mathilde RUSSO	21/05/2025	Live N°25	LE MANAGEMENT EN ÉQUIPE PROJET - PARTIE 2	https://app.studi.fr/v3/events/88807/stream?type=0`;
+
+        let sessions = [];
+        let audioContext;
+        let soundEnabled = localStorage.getItem('sound_on') !== 'false';
+
+        // Formatting Title Helper
+        function formatTitle(str) {
+            let clean = str.toLowerCase();
+            
+            // Extract Part info
+            let partMatch = clean.match(/partie\s*(\d+)(\s*\/2)?/i);
+            let partTag = "";
+            if (partMatch) {
+                partTag = partMatch[0].toUpperCase();
+                clean = clean.replace(partMatch[0], "").replace(/\s*-\s*$/, "").replace(/\s*:\s*$/, "").trim();
+            }
+
+            // Capitalize first letter
+            clean = clean.charAt(0).toUpperCase() + clean.slice(1);
+            
+            return { title: clean, part: partTag };
+        }
+
+        function parseData() {
+            const lines = rawData.trim().split('\n');
+            sessions = lines.map(line => {
+                const p = line.split('\t');
+                const formatted = formatTitle(p[3]);
+                return {
+                    id: btoa(p[1]+p[2]+p[3]).slice(0,12),
+                    date: p[1],
+                    num: p[2].replace('Live N°', ''),
+                    displayTitle: formatted.title,
+                    part: formatted.part,
+                    url: p[4]
+                };
+            });
+        }
+
+        function render() {
+            const table = document.getElementById('sessions-table');
+            const states = JSON.parse(localStorage.getItem('lives_done') || '{}');
+            
+            table.innerHTML = sessions.map(s => `
+                <tr class="session-row group">
+                    <td class="px-6 py-5 text-sm font-medium opacity-60">${s.date}</td>
+                    <td class="px-6 py-5 text-sm font-black" style="color: var(--primary-color)">${s.num}</td>
+                    <td class="px-6 py-5">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-sm font-bold leading-tight">${s.displayTitle}</span>
+                            ${s.part ? `<span class="badge-part w-fit">${s.part}</span>` : ''}
+                        </div>
+                    </td>
+                    <td class="px-6 py-5">
+                        <a href="${s.url}" target="_blank" class="inline-flex items-center text-xs font-bold gap-2 px-3 py-1.5 rounded-lg bg-slate-500/10 hover:bg-slate-500/20 transition-all">
+                            <i class="fas fa-play text-[var(--secondary-color)]"></i> Regarder
+                        </a>
+                    </td>
+                    <td class="px-6 py-5 text-center">
+                        <button onclick="toggleDone('${s.id}')" class="w-10 h-10 rounded-xl flex items-center justify-center transition-all ${states[s.id] ? 'bg-pink-500 text-white shadow-lg' : 'bg-slate-500/10 opacity-30 hover:opacity-100'}">
+                            <i class="fas ${states[s.id] ? 'fa-check-circle' : 'fa-circle'}"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updateProgress();
+        }
+
+        function toggleDone(id) {
+            const states = JSON.parse(localStorage.getItem('lives_done') || '{}');
+            states[id] = !states[id];
+            localStorage.setItem('lives_done', JSON.stringify(states));
+            playSfx();
+            render();
+        }
+
+        function updateProgress() {
+            const states = JSON.parse(localStorage.getItem('lives_done') || '{}');
+            const done = sessions.filter(s => states[s.id]).length;
+            const p = Math.round((done / sessions.length) * 100);
+            
+            document.getElementById('progress-bar').style.width = p + '%';
+            document.getElementById('progress-text').innerText = p + '%';
+            document.getElementById('sessions-count').innerText = `${done}/${sessions.length}`;
+        }
+
+        // SFX & Theme
+        function playSfx() {
+            if (!soundEnabled) return;
+            if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const o = audioContext.createOscillator();
+            const g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination);
+            o.type = 'sine'; o.frequency.setValueAtTime(500, audioContext.currentTime);
+            o.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.1);
+            g.gain.setValueAtTime(0.1, audioContext.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+            o.start(); o.stop(audioContext.currentTime + 0.1);
+        }
+
+        document.getElementById('theme-toggle').onclick = () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme_lives', isDark ? 'dark' : 'light');
+            document.getElementById('theme-toggle').querySelector('span').innerText = isDark ? 'Mode Clair' : 'Mode Sombre';
+            document.getElementById('theme-toggle').querySelector('i').className = isDark ? 'fas fa-sun mr-2' : 'fas fa-moon mr-2';
+            playSfx();
+        };
+
+        document.getElementById('sound-toggle').onclick = () => {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('sound_on', soundEnabled);
+            document.getElementById('sound-toggle').querySelector('span').innerText = soundEnabled ? 'Sons Actifs' : 'Sons Coupés';
+            document.getElementById('sound-toggle').querySelector('i').className = soundEnabled ? 'fas fa-volume-up mr-2' : 'fas fa-volume-mute mr-2';
+            if(soundEnabled) playSfx();
+        };
+
+        // Init
+        if(localStorage.getItem('theme_lives') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('theme-toggle').querySelector('span').innerText = 'Mode Clair';
+            document.getElementById('theme-toggle').querySelector('i').className = 'fas fa-sun mr-2';
+        }
+
+        parseData();
+        render();
+    </script>
+</body>
+</html>
